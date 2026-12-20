@@ -1,0 +1,31 @@
+output: default
+description: Parses Claude Code delegation-log JSONL events, stamps sourcetype and index, sets enduser_id from the event source, and maps the event timestamp from ts or time.
+functions:
+  - id: serde
+    filter: "true"
+    disabled: false
+    conf:
+      mode: extract
+      type: json
+      srcField: _raw
+  - id: eval
+    filter: "true"
+    disabled: false
+    conf:
+      add:
+        - name: sourcetype
+          value: "'claude:cli:delegation'"
+        - name: index
+          value: "'claude'"
+        - name: enduser_id
+          value: >-
+            typeof source === 'string' && source.indexOf('/Users/') !== -1
+              ? source.split('/Users/')[1].split('/')[0]
+              : undefined
+        - name: _time
+          value: >-
+            typeof ts === 'string' && !isNaN(Date.parse(ts))
+              ? Date.parse(ts) / 1000
+              : typeof time === 'string' && !isNaN(Date.parse(time))
+                ? Date.parse(time) / 1000
+                : _time

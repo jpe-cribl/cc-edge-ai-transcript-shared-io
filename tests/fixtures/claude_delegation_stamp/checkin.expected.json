@@ -1,0 +1,15 @@
+{
+  "event": "checkin",
+  "run_id": "r-1",
+  "executor": "codex",
+  "elapsed_ms": 300000,
+  "progress": true,
+  "evidence": ["session_record"],
+  "empty_checks": 0,
+  "hook_version": "1.49.3",
+  "ts": "2026-12-20T01:00:00Z",
+  "sourcetype": "claude:cli:delegation",
+  "index": "claude",
+  "enduser_id": "example",
+  "_time": 1797728400
+}
